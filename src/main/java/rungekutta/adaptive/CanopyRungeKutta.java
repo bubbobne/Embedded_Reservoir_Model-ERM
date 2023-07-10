@@ -1,7 +1,7 @@
 /*
  * GNU GPL v3 License
  *
- * Copyright 2015 Marialaura Bancheri
+ * Copyright 2023 Daniele Andreis
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,16 +32,14 @@ public class CanopyRungeKutta extends AdaptiveRungeKutta4 {
 	public CanopyRungeKutta(double maxOut, double maxOut2) {
 		this.evapoT = maxOut;
 		this.storageMax = maxOut2;
-
-	}		// TODO Auto-generated method stub
-
+	}
 
 	public double[] computeFunction(double storageN, double in) {
 		if (storageN < 0) {
 			storageN = 0;
 		}
 
-		double out1 = computeOut1(storageN, in);
+		double out1 = computeEvapotranspiration(storageN, in);
 		double out2 = computeOut2(storageN, in, out1);
 		return new double[] { in - out1 - out2, out1, out2 };
 
@@ -53,7 +51,7 @@ public class CanopyRungeKutta extends AdaptiveRungeKutta4 {
 	}
 
 	// compute AET
-	private double computeOut1(double storageN, double in) {
+	private double computeEvapotranspiration(double storageN, double in) {
 		return Math.min(Math.max(0, storageN + in), evapoT * Math.min(1, storageN / storageMax));
 	}
 

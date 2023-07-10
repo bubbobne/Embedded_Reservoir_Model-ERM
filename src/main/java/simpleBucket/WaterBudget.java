@@ -25,18 +25,11 @@ import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import javax.swing.text.Utilities;
-
-import org.apache.commons.math3.ode.FirstOrderDifferentialEquations;
-import org.apache.commons.math3.ode.FirstOrderIntegrator;
-import org.apache.commons.math3.ode.nonstiff.DormandPrince853Integrator;
-
 import oms3.annotations.Description;
 import oms3.annotations.Execute;
 import oms3.annotations.In;
 import oms3.annotations.Out;
 import oms3.annotations.Unit;
-import rungekutta.Utils;
 import rungekutta.adaptive.AdaptiveRungeKutta4;
 import rungekutta.adaptive.OneOutRungeKutta;
 
@@ -61,7 +54,6 @@ public class WaterBudget {
 	@Description("Time Step simulation")
 	@Unit("minutes")
 	@In
-	@Deprecated
 	public double tTimestep;
 
 	@Description("Coefficient of the non-linear Reservoir model ")
@@ -82,28 +74,27 @@ public class WaterBudget {
 
 	@Description("RK iterations")
 	@In
-	@Deprecated
 	public double RKiter = 100;
 
 	@Description("The output HashMap with the Water Storage")
 	@Out
-	public HashMap<Integer, double[]> outHMStorage = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMStorage = new HashMap<>();
 
 	@Description("The output HashMap with the discharge")
 	@Out
-	public HashMap<Integer, double[]> outHMDischarge = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMDischarge = new HashMap<>();
 
 	@Description("The output HashMap with the discharge in mm")
 	@Out
-	public HashMap<Integer, double[]> outHMDischarge_mm = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMDischarge_mm = new HashMap<>();
 
 	@Description("The output HashMap with error")
 	@Out
-	public HashMap<Integer, double[]> outHMError = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMError = new HashMap<>();
 
 	int step;
 	double recharge;
-	double CI;
+	double ci;
 	AdaptiveRungeKutta4 rk = null;
 	double m3s = 0;
 
@@ -128,7 +119,7 @@ public class WaterBudget {
 				init(ID);
 			}
 
-			double[] output = rk.run(CI, recharge, RKiter);
+			double[] output = rk.run(ci, recharge, RKiter);
 
 			storeResultAndUpdate(ID, output);
 
@@ -137,15 +128,14 @@ public class WaterBudget {
 	}
 
 	private void init(Integer ID) {
-//		System.out.println("RU--c:" + c + "-d:" + d + "-s_RunoffMax:" + s_RunoffMax);
 		rk = new OneOutRungeKutta(c, d, s_RunoffMax);
 		m3s = A * Math.pow(10, 3) / (tTimestep * 60);
 		if (initialConditionS_i != null) {
-			CI = initialConditionS_i.get(ID)[0];
-			if (isNovalue(CI))
-				CI = 0.5 * s_RunoffMax;
+			ci = initialConditionS_i.get(ID)[0];
+			if (isNovalue(ci))
+				ci = 0.5 * s_RunoffMax;
 		} else {
-			CI = 0.5 * s_RunoffMax;
+			ci = 0.5 * s_RunoffMax;
 		}
 	}
 
@@ -154,12 +144,12 @@ public class WaterBudget {
 		if (waterStorage < 0)
 			waterStorage = 0;
 		double error = output[2];
-		double runoff_mm = output[1];
-		double runoff = runoff_mm * m3s;
-		CI = waterStorage;
+		double runoffMM = output[1];
+		double runoff = runoffMM * m3s;
+		ci = waterStorage;
 		outHMStorage.put(ID, new double[] { waterStorage });
 		outHMDischarge.put(ID, new double[] { runoff });
-		outHMDischarge_mm.put(ID, new double[] { runoff_mm });
+		outHMDischarge_mm.put(ID, new double[] { runoffMM });
 		outHMError.put(ID, new double[] { error });
 
 	}

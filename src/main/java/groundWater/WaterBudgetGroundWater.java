@@ -53,7 +53,6 @@ public class WaterBudgetGroundWater {
 
 	@Description("Time Step simulation")
 	@In
-	@Deprecated
 	public double tTimestep;
 
 	@Description("Coefficient of the non-linear Reservoir model ")
@@ -74,27 +73,26 @@ public class WaterBudgetGroundWater {
 
 	@Description("RK iterations")
 	@In
-	@Deprecated
 	public double RKiter = 100;
 
 	@Description("The output HashMap with the Water Storage")
 	@Out
-	public HashMap<Integer, double[]> outHMStorage = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMStorage = new HashMap<>();
 
 	@Description("The output HashMap with the discharge")
 	@Out
-	public HashMap<Integer, double[]> outHMDischarge = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMDischarge = new HashMap<>();
 
 	@Description("The output HashMap with the discharge in mm")
 	@Out
-	public HashMap<Integer, double[]> outHMDischarge_mm = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMDischarge_mm = new HashMap<>();
 
 	@Description("The output HashMap with error")
 	@Out
-	public HashMap<Integer, double[]> outHMError = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMError = new HashMap<>();
 
 	int step;
-	double CI;
+	double ci;
 	AdaptiveRungeKutta4 rk = null;
 	double m3s = 0;
 
@@ -124,7 +122,7 @@ public class WaterBudgetGroundWater {
 			}
 
 			// solve S at t^n+1
-			double[] out = rk.run(CI, recharge, RKiter);
+			double[] out = rk.run(ci, recharge, RKiter);
 
 			// save results
 			storeResultAndUpdate(ID, out);
@@ -135,15 +133,14 @@ public class WaterBudgetGroundWater {
 	}
 
 	private void init(Integer ID) {
-//		System.out.println("GW--e:" + e + "-f:" + f + "-s_GroundWaterMax:" + s_GroundWaterMax);
 		rk = new OneOutRungeKutta(e, f, s_GroundWaterMax);
 		m3s = Utility.getCOnversionToM3SCoeff(A, tTimestep);
 		if (initialConditionS_i != null) {
-			CI = initialConditionS_i.get(ID)[0];
-			if (isNovalue(CI))
-				CI = 0.3 * s_GroundWaterMax;
+			ci = initialConditionS_i.get(ID)[0];
+			if (isNovalue(ci))
+				ci = 0.5 * s_GroundWaterMax;
 		} else {
-			CI = 0.3 * s_GroundWaterMax;
+			ci = 0.5 * s_GroundWaterMax;
 		}
 	}
 
@@ -154,14 +151,14 @@ public class WaterBudgetGroundWater {
 		double error = out[2];
 
 		// update variables at t^n+1
-		double deep_mm = out[1];
-		double deep = deep_mm * m3s;
+		double deepMM = out[1];
+		double deep = deepMM * m3s;
 
 		// update storage
-		CI = waterStorage;
+		ci = waterStorage;
 		outHMStorage.put(ID, new double[] { waterStorage});
 		outHMDischarge.put(ID, new double[] { deep });
-		outHMDischarge_mm.put(ID, new double[] { deep_mm });
+		outHMDischarge_mm.put(ID, new double[] { deepMM });
 		outHMError.put(ID, new double[] { error });
 
 	}

@@ -29,7 +29,7 @@ import oms3.annotations.Execute;
 import oms3.annotations.In;
 import oms3.annotations.Out;
 import rungekutta.adaptive.AdaptiveRungeKutta4;
-import rungekutta.adaptive.CanopyRungeKutta;;
+import rungekutta.adaptive.CanopyRungeKutta;
 
 /**
  * The component solves the budget for the outer part of the canopy layer.
@@ -65,10 +65,6 @@ public class WaterBudgetCanopyOUT {
 
 	@Description("Time step")
 	@In
-	@Deprecated
-	/**
-	 * only for back-compatibility
-	 */
 	public double tTimestep;
 
 	@Description("Partitioning coefficient free throughfall")
@@ -77,36 +73,34 @@ public class WaterBudgetCanopyOUT {
 
 	@Description("RK iterations")
 	@In
-	@Deprecated
-
 	public double RKiter = 100;
 
 	@Description("The HashMap with the Actual input of the layer ")
 	@Out
-	public HashMap<Integer, double[]> outHMActualInput = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMActualInput = new HashMap<>();
 
 	@Description("The HashMap with the Actual input of the layer ")
 	@Out
-	public HashMap<Integer, double[]> outHMActualOutput = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMActualOutput = new HashMap<>();
 
 	@Description("The output HashMap with the Water Storage  ")
 	@Out
-	public HashMap<Integer, double[]> outHMStorage = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMStorage = new HashMap<>();
 
 	@Description("The output HashMap with the Throughfall ")
 	@Out
-	public HashMap<Integer, double[]> outHMThroughfall = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMThroughfall = new HashMap<>();
 
 	@Description("The output HashMap with the AET ")
 	@Out
-	public HashMap<Integer, double[]> outHMAET = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMAET = new HashMap<>();
 
 	@Description("The output HashMap with the AET ")
 	@Out
-	public HashMap<Integer, double[]> outHMError = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMError = new HashMap<>();
 
 	private int step;
-	private double CI;
+	private double ci;
 	private AdaptiveRungeKutta4 rk = null;
 
 	/**
@@ -116,8 +110,8 @@ public class WaterBudgetCanopyOUT {
 	 */
 	@Execute
 	public void process() throws Exception {
-		double ETp;
-		double s_CanopyMax;
+		double eTP;
+		double sCanopyMax;
 		double rain;
 
 		// reading the ID of all the stations
@@ -137,33 +131,31 @@ public class WaterBudgetCanopyOUT {
 				LAI = 0.6;
 			LAI = (LAI == 0) ? 0.6 : LAI;
 
-			ETp = inHMETp.get(ID)[0];
-			if (isNovalue(ETp) || ETp < 0)
-				ETp = 0.0;
+			eTP = inHMETp.get(ID)[0];
+			if (isNovalue(eTP) || eTP < 0)
+				eTP = 0.0;
 
-			s_CanopyMax = kc * LAI;
+			sCanopyMax = kc * LAI;
 
 			if (step == 0) {
-				init(ETp, s_CanopyMax, ID, LAI);
+				init(eTP, sCanopyMax, ID, LAI);
 			}
 
 			double actualInput = (1 - p) * rain;
-			double[] out = rk.run(CI, actualInput, RKiter);
+			double[] out = rk.run(ci, actualInput, RKiter);
 			storeResultAndUpdate(ID, actualInput, rain, out);
 		}
 		step++;
 	}
 
-	private void init(double ETp, double s_CanopyMax, Integer ID, double LAI) {
-//		System.out.println("C--kc:" + kc + "-p:" + p);
-		rk = new CanopyRungeKutta(ETp, s_CanopyMax);
-
+	private void init(double eTp, double sCanopyMax, Integer ID, double LAI) {
+		rk = new CanopyRungeKutta(eTp, sCanopyMax);
 		if (initialConditionS_i != null) {
-			CI = initialConditionS_i.get(ID)[0];
-			if (isNovalue(CI))
-				CI = kc * LAI / 2;
+			ci = initialConditionS_i.get(ID)[0];
+			if (isNovalue(ci))
+				ci = kc * LAI / 2;
 		} else {
-			CI = kc * LAI / 2;
+			ci = kc * LAI / 2;
 		}
 	}
 
@@ -175,7 +167,7 @@ public class WaterBudgetCanopyOUT {
 		double actualOutput = out[2];
 		double throughfall = actualOutput + p * rain;
 		double error = out[3];
-		CI = waterStorage;
+		ci = waterStorage;
 		outHMStorage.put(ID, new double[] { waterStorage });
 		outHMThroughfall.put(ID, new double[] { throughfall });
 		outHMAET.put(ID, new double[] { aet });

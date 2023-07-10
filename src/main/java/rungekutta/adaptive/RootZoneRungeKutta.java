@@ -43,7 +43,6 @@ public class RootZoneRungeKutta extends AdaptiveRungeKutta4 {
 
 	@Override
 	protected int getOutDimension() {
-		// TODO Auto-generated method stub
 		return 6;
 	}
 
@@ -53,54 +52,54 @@ public class RootZoneRungeKutta extends AdaptiveRungeKutta4 {
 	}
 
 	// compute dS/dt
-	public double[] computeFunction(double Sn, double etpnet) {
-		if (Sn < 0) {
-			Sn = 0;
+	public double[] computeFunction(double sN, double etpnet) {
+		if (sN < 0) {
+			sN = 0;
 		}
-		double alpha = alpha(Sn, rain);
-		double[] o = actualInputs(Sn, alpha);
+		double alpha = alpha(sN, rain);
+		double[] o = actualInputs(alpha);
 		double actualInputs = o[0];
 		double quick = o[1];
-		double aet = computeAET(Sn, actualInputs, etpnet);
-		double recharge = computeR(Sn, actualInputs, aet);
+		double aet = computeAET(sN, actualInputs, etpnet);
+		double recharge = computeR(sN, actualInputs, aet);
 		double fun = actualInputs - aet - recharge;
 		return new double[] { fun, actualInputs, recharge, aet, alpha, quick };
 	}
 
 	// compute alpha according to Hymod
-	private double alpha(double Sn, double Pval) {
+	private double alpha(double sN, double pVal) {
 		double pCmax = sRootZoneMax * (pBSoil + 1);
-		double coeff1 = 1.0 - ((pBSoil + 1.0) * (Sn) / pCmax);
+		double coeff1 = 1.0 - ((pBSoil + 1.0) * (sN) / pCmax);
 		double exp = 1.0 / (pBSoil + 1.0);
-		double ct_prev = pCmax * (1.0 - Math.pow(coeff1, exp));
-		double UT1 = Math.max((Pval - pCmax + ct_prev), 0.0);
-		double dummy = Math.min(((ct_prev + Pval - UT1) / pCmax), 1.0);
+		double ctPrev = pCmax * (1.0 - Math.pow(coeff1, exp));
+		double uT1 = Math.max((pVal - pCmax + ctPrev), 0.0);
+		double dummy = Math.min(((ctPrev + pVal - uT1) / pCmax), 1.0);
 		double coeff2 = (1.0 - dummy);
 		double exp2 = (pBSoil + 1.0);
 		double xn = (pCmax / (pBSoil + 1.0)) * (1.0 - (Math.pow(coeff2, exp2)));
-		double UT2 = Math.max(Pval - UT1 - (xn - Sn), 0);
-		double alpha = (UT1 + UT2) / Pval;
+		double uT2 = Math.max(pVal - uT1 - (xn - sN), 0);
+		double alpha = (uT1 + uT2) / pVal;
 		if (isNovalue(alpha) || alpha > 1)
 			alpha = 1;
 		return alpha;
 	}
 
 	// compute actual inputspublic
-	private double[] actualInputs(double Sn, double alfa) {
+	private double[] actualInputs( double alfa) {
 		return new double[] { (1 - alfa) * rain, alfa * rain };
 	}
 
 	// compute groundwater recharge
-	private double computeR(double Sn, double in, double et) {
-		double out = coeff * Math.pow(Math.min(1, Sn / sRootZoneMax), exponent);
-		out = Math.min(Sn + in - et, out + Math.max(0, Sn - sRootZoneMax + in - et - out));
+	private double computeR(double sn, double in, double et) {
+		double out = coeff * Math.pow(Math.min(1, sn / sRootZoneMax), exponent);
+		out = Math.min(sn + in - et, out + Math.max(0, sn - sRootZoneMax + in - et - out));
 		return out;
 
 	}
 
 	// compute AET
-	private double computeAET(double Sn, double in, double etpnet) {
-		return Math.min(Sn + in, etpnet * Math.min(1, 1.33 * Math.min(1, Sn / sRootZoneMax)));
+	private double computeAET(double sN, double in, double etpnet) {
+		return Math.min(sN + in, etpnet * Math.min(1, 1.33 * Math.min(1, sN / sRootZoneMax)));
 	}
 
 }

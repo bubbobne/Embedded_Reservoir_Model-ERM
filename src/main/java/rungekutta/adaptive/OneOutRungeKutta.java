@@ -1,7 +1,7 @@
 /*
  * GNU GPL v3 License
  *
- * Copyright 2015 Marialaura Bancheri
+ * Copyright 2023 Daniele Andreis
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -48,7 +48,7 @@ public class OneOutRungeKutta extends AdaptiveRungeKutta4 {
 	private double computeOut(double storageN, double in) {
 		double out = c * Math.pow(Math.min(1, storageN / maxOut), d);
 		out = out + Math.max(0, storageN - maxOut + in - out);
-		out = Math.min(storageN + in, out);
+//		out = Math.min(storageN + in, out);
 		return out;
 	}
 

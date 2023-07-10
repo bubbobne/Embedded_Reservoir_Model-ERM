@@ -1,7 +1,7 @@
 /*
  * GNU GPL v3 License
  *
- * Copyright 2015 Marialaura Bancheri
+ * Copyright 2023 Daniele Andreis
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -34,7 +34,7 @@ package rungekutta;
  */
 public abstract class RungeKutta4 {
 	// the increments of the step.
-	private final static double[] oneStepCoefficent = new double[] { 0.5, 0.5, 1 };
+	private static final double[] oneStepCoefficent = new double[] { 0.5, 0.5, 1 };
 	double dtMin = 0.001;
 	double[] output;
 	protected double deltaT;
@@ -69,7 +69,7 @@ public abstract class RungeKutta4 {
 		return dt;
 	}
 
-	private void updateOutput(double dt, double in, double slopesValue[]) {
+	private void updateOutput(double dt, double in, double[] slopesValue) {
 		double storageStart = output[0];
 		double totalOutput = 0;
 		output[0] = output[0] + dt * slopesValue[0];

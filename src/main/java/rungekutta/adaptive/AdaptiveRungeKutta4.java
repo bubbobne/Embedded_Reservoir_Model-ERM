@@ -3,7 +3,7 @@
 /*
  * GNU GPL v3 License
  *
- * Copyright 2015 Marialaura Bancheri
+ * Copyright 2023 Daniele Andreis
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -37,12 +37,12 @@ import rungekutta.Utils;
  */
 public abstract class AdaptiveRungeKutta4 {
 	// the increments of the step.
-	private final static double[] oneStepCoefficent = new double[] { 0.5, 0.5, 1 };
-	private final static double[] halfStepCoefficent = new double[] { 0.25, 0.25, 0.5 };
-	private final static double[] doubleStepCoefficent = new double[] { 1.0, 1.0, 2.0 };
+	private static final double[] oneStepCoefficent = new double[] { 0.5, 0.5, 1 };
+	private static final double[] halfStepCoefficent = new double[] { 0.25, 0.25, 0.5 };
+	private static final double[] doubleStepCoefficent = new double[] { 1.0, 1.0, 2.0 };
 
 	// control value
-	double DT_MIN = 0.001;
+	static final double DT_MIN = 0.001;
 	double dtMax = 0.1;
 	// relative value!!!
 	double dSMax = 0.1;
@@ -83,10 +83,10 @@ public abstract class AdaptiveRungeKutta4 {
 				continue;
 			}
 			double[] doubleStepValue = this.computeValue(output[0], dt, k1, doubleStepCoefficent, in);
-			double Sn1DoubleStep = doubleStepValue[0];
+			double sN1DoubleStep = doubleStepValue[0];
 
 			if (dt * 2 < dtMax && t + 2.0 * dt <= 1.0 && Math.abs(dt * oneStepSlope) > dSToll
-					&& Math.abs(oneStepSlope - Sn1DoubleStep) / Math.abs(oneStepSlope) < dSMin) {
+					&& Math.abs(oneStepSlope - sN1DoubleStep) / Math.abs(oneStepSlope) < dSMin) {
 				dt = dt * 2;
 				updateOutput(dt, in, doubleStepValue);
 
@@ -108,7 +108,7 @@ public abstract class AdaptiveRungeKutta4 {
 		return dt;
 	}
 
-	private void updateOutput(double dt, double in, double slopesValue[]) {
+	private void updateOutput(double dt, double in, double[] slopesValue) {
 		double storageStart = output[0];
 		double totalOutput = 0;
 		output[0] = output[0] + dt * slopesValue[0];

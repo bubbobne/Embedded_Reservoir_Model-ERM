@@ -89,7 +89,6 @@ public class WaterBudgetRootZone {
 
 	@Description("RK iterations")
 	@In
-	@Deprecated
 	public double RKiter = 100;
 
 	@Description("The area of the HRUs in km2")
@@ -98,7 +97,6 @@ public class WaterBudgetRootZone {
 
 	@Description("Time step")
 	@In
-	@Deprecated
 	/**
 	 * only for back-compatibility
 	 */
@@ -106,38 +104,38 @@ public class WaterBudgetRootZone {
 
 	@Description("The HashMap with the Actual input of the layer ")
 	@Out
-	public HashMap<Integer, double[]> outHMActualInput = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMActualInput = new HashMap<>();
 
 	@Description("The output HashMap with the Water Storage  ")
 	@Out
-	public HashMap<Integer, double[]> outHMStorage = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMStorage = new HashMap<>();
 
 	@Description("The output HashMap with the AET ")
 	@Out
-	public HashMap<Integer, double[]> outHMEvaporation = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMEvaporation = new HashMap<>();
 
 	@Description("The output HashMap with the outflow which drains to the lower layer")
 	@Out
-	public HashMap<Integer, double[]> outHMR = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMR = new HashMap<>();
 
 	@Description("The output HashMap with the quick outflow ")
 	@Out
-	public HashMap<Integer, double[]> outHMquick = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMquick = new HashMap<>();
 
 	@Description("The output HashMap with the quick outflow ")
 	@Out
-	public HashMap<Integer, double[]> outHMquick_mm = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMquick_mm = new HashMap<>();
 
 	@Description("The output HashMap with alpha ")
 	@Out
-	public HashMap<Integer, double[]> outHMalpha = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMalpha = new HashMap<>();
 
 	@Description("The output HashMap with mass balance ")
 	@Out
-	public HashMap<Integer, double[]> outHMError = new HashMap<Integer, double[]>();
+	public HashMap<Integer, double[]> outHMError = new HashMap<>();
 
 	int step;
-	double CI;
+	double ci;
 	RootZoneRungeKutta rk = null;
 	double m3s = 0;
 
@@ -181,7 +179,7 @@ public class WaterBudgetRootZone {
 
 			ETpNet = ETp - Ewc;
 
-			double[] out = rk.run(CI, rain, ETpNet, RKiter);
+			double[] out = rk.run(ci, rain, ETpNet, RKiter);
 
 			storeResultAndUpdate(ID, out);
 
@@ -190,17 +188,16 @@ public class WaterBudgetRootZone {
 	}
 
 	private void init(Integer ID) {
-//		System.out.println("RZ--grz:" + g + "-hrz:" + h + "-Smax:" + s_RootZoneMax + "-pB_soil:" + pB_soil);
 		rk = new RootZoneRungeKutta(g, h, s_RootZoneMax, pB_soil);
 		m3s = Utility.getCOnversionToM3SCoeff(A, tTimestep);
 
 		if (initialConditionS_i != null) {
-			CI = initialConditionS_i.get(ID)[0];
-			if (isNovalue(CI))
-				CI = s_RootZoneMax * sat_degree;
+			ci = initialConditionS_i.get(ID)[0];
+			if (isNovalue(ci))
+				ci = s_RootZoneMax * sat_degree;
 
 		} else {
-			CI = s_RootZoneMax * sat_degree;
+			ci = s_RootZoneMax * sat_degree;
 		}
 	}
 
@@ -212,20 +209,20 @@ public class WaterBudgetRootZone {
 			waterStorage = 0;
 		double error = out[6];
 		double alfa = out[4];
-		double quick_mm = out[5];
-		double quick = quick_mm * m3s;
+		double quickMM = out[5];
+		double quick = quickMM * m3s;
 		double actualInput = out[1];
 		double recharge = out[2];
 		double aet = out[3];
 
-		CI = waterStorage;
+		ci = waterStorage;
 
 		outHMActualInput.put(ID, new double[] { actualInput });
 		outHMStorage.put(ID, new double[] { waterStorage });
 		outHMEvaporation.put(ID, new double[] { aet });
 		outHMR.put(ID, new double[] { recharge });
 		outHMquick.put(ID, new double[] { quick });
-		outHMquick_mm.put(ID, new double[] { quick_mm });
+		outHMquick_mm.put(ID, new double[] { quickMM });
 		outHMalpha.put(ID, new double[] { alfa });
 		outHMError.put(ID, new double[] { error });
 
