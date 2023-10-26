@@ -16,11 +16,13 @@ if (project.hasProperty('projVersion')) {
 
 // name with versioning of the jar file
 jar {
-      archiveBaseName = prj_name + "-${new Date().format('yyyy-dd-MM')}"
+      archiveBaseName = prj_name +"_v"+version_number+ "-${new Date().format('yyyy-dd-MM')}"
       archiveVersion = version_number
         
 }
-
+tasks.withType(JavaCompile) {
+    options.compilerArgs += ['-Xlint:all', '-Werror', '-g:none'] // Optimization and warnings
+}
 // no local repositories
 repositories {
 

@@ -1,12 +1,14 @@
 package it.geoframe.blogspot.rootzone;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.util.HashMap;
 
 import org.hortonmachine.gears.io.timedependent.OmsTimeSeriesIteratorReader;
 import org.junit.Test;
 
+import groundWater.WaterBudgetGroundWater;
 import rootZone.WaterBudgetRootZone;
 import utils.TestUtility;
 
@@ -80,4 +82,40 @@ public class TestRootZone extends TestUtility {
 
 	}
 
+	@Test
+	public void testEmptingReservoir() {
+		WaterBudgetRootZone waterBudget = new WaterBudgetRootZone();
+		int t = 1;
+		double s = 100;
+		HashMap<Integer, double[]> ci = new HashMap<>();
+		ci.put(BASIN_ID, new double[] { s });
+		waterBudget.initialConditionS_i = ci;
+		waterBudget.tTimestep = 60;
+
+		waterBudget.RKiter = 10;
+		waterBudget.s_RootZoneMax = 100;
+		waterBudget.g = 1.0;
+		waterBudget.h = 1.0;
+		waterBudget.pB_soil = 6.324193266645169;
+		while (s > 1 && t <= 5) {
+			HashMap<Integer, double[]> id2ValueMap = new HashMap<>();
+			id2ValueMap.put(BASIN_ID, new double[] { 0 });
+			waterBudget.inHMETp = id2ValueMap;
+			waterBudget.inHMRain = id2ValueMap;
+			try {
+				waterBudget.process();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			HashMap<Integer, double[]> outHMStorage = waterBudget.outHMStorage;
+			double sto = outHMStorage.get(BASIN_ID)[0];
+			if (t > 0) {
+				System.out.println("time " + t + " storage " + sto);
+			}
+			s = sto;
+			t = t + 1;
+		}
+		assertTrue("empty in less than 5", waterBudget.outHMStorage.get(BASIN_ID)[0] < 1);
+
+	}
 }

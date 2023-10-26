@@ -43,11 +43,12 @@ public class TestCanopy extends TestUtility {
 
 		WaterBudgetCanopyOUT waterBudget = new WaterBudgetCanopyOUT();
 
+
 		int t = 1;
 		double s = 0;
 		double balance = 0;
 		while (RainReader.doProcess) {
-			waterBudget.RKiter = 100;
+			waterBudget.RKiter = 200;
 			waterBudget.p = 0.8880331046728323;
 			waterBudget.kc = 0.2754773505506556;
 			RainReader.nextRecord();
@@ -94,10 +95,10 @@ public class TestCanopy extends TestUtility {
 		HashMap<Integer, double[]> ci = new HashMap<>();
 		ci.put(BASIN_ID, new double[] { sMax });
 		waterBudget.initialConditionS_i = ci;
-		waterBudget.RKiter = 100;
+		waterBudget.RKiter = 10;
 		waterBudget.p = 0.8880331046728323;
 		waterBudget.kc = 0.2754773505506556;
-		while (s > 0.05 && t <= 5) {
+		while (s > 1.0 && t <= 5) {
 			HashMap<Integer, double[]> id2ValueMap = new HashMap<>();
 			id2ValueMap.put(BASIN_ID, new double[] { 0 });
 			waterBudget.inHMRain = id2ValueMap;

@@ -91,7 +91,7 @@ public class RootZoneRungeKutta extends AdaptiveRungeKutta4 {
 
 	// compute groundwater recharge
 	private double computeR(double sn, double in, double et) {
-		double out = coeff * Math.pow(Math.min(1, sn / sRootZoneMax), exponent);
+		double out = coeff * Math.pow(sn, exponent);
 		out = Math.min(sn + in - et, out + Math.max(0, sn - sRootZoneMax + in - et - out));
 		return out;
 

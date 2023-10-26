@@ -28,12 +28,12 @@ package rungekutta.adaptive;
 public class OneOutRungeKutta extends AdaptiveRungeKutta4 {
 	private double d;
 	private double c;
-	private double maxOut;
+	private double maxStorage;
 
-	public OneOutRungeKutta(double c, double d, double maxOut) {
+	public OneOutRungeKutta(double c, double d, double maxStorage) {
 		this.c = c;
 		this.d = d;
-		this.maxOut = maxOut;
+		this.maxStorage = maxStorage;
 	}
 
 	public double[] computeFunction(double storageN, double in) {
@@ -46,9 +46,9 @@ public class OneOutRungeKutta extends AdaptiveRungeKutta4 {
 	}
 
 	private double computeOut(double storageN, double in) {
-		double out = c * Math.pow(Math.min(1, storageN / maxOut), d);
-		out = out + Math.max(0, storageN - maxOut + in - out);
-//		out = Math.min(storageN + in, out);
+		double out = c * Math.pow( storageN, d);
+		out = out + Math.max(0, storageN - maxStorage + in - out);
+		out = Math.min(storageN + in, out);
 		return out;
 	}
 

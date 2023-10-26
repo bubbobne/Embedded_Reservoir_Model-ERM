@@ -101,7 +101,7 @@ public class WaterBudgetCanopyOUT {
 
 	private int step;
 	private double ci;
-	private AdaptiveRungeKutta4 rk = null;
+	private CanopyRungeKutta rk = null;
 
 	/**
 	 * Process: reading of the data, computation of the storage and outflows
@@ -138,18 +138,18 @@ public class WaterBudgetCanopyOUT {
 			sCanopyMax = kc * LAI;
 
 			if (step == 0) {
-				init(eTP, sCanopyMax, ID, LAI);
+				init(sCanopyMax, ID, LAI);
 			}
 
 			double actualInput = (1 - p) * rain;
-			double[] out = rk.run(ci, actualInput, RKiter);
+			double[] out = rk.run(eTP, ci, actualInput, RKiter);
 			storeResultAndUpdate(ID, actualInput, rain, out);
 		}
 		step++;
 	}
 
-	private void init(double eTp, double sCanopyMax, Integer ID, double LAI) {
-		rk = new CanopyRungeKutta(eTp, sCanopyMax);
+	private void init(double sCanopyMax, Integer ID, double LAI) {
+		rk = new CanopyRungeKutta(sCanopyMax);
 		if (initialConditionS_i != null) {
 			ci = initialConditionS_i.get(ID)[0];
 			if (isNovalue(ci))

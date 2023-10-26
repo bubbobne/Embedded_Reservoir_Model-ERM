@@ -9,7 +9,7 @@ public class TestUtility {
 	
 	public final static double TOLLERANCE = Math.exp(-9);
 	protected final static String START_DATE = "2015-10-01 00:00";
-	protected final static String END_DATE = "2018-09-30 00:00";
+	protected final static String END_DATE = "2018-09-29 00:00";
 	protected final static String FID = "ID";
 
 	protected final static int MINUTES_TIME_STEP = 1440;

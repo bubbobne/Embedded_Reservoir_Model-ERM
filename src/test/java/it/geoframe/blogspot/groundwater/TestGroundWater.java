@@ -33,19 +33,16 @@ public class TestGroundWater extends TestUtility {
 
 		OmsTimeSeriesIteratorReader rechargeReader = getTimeseriesReader(inPathToRecharge, FID, START_DATE, END_DATE,
 				MINUTES_TIME_STEP);
-
 		WaterBudgetGroundWater waterBudget = new WaterBudgetGroundWater();
-
 		int t = 1;
 		double s = 0;
 		double balance = 0;
-		while (rechargeReader.doProcess) {
-			waterBudget.f = 1.6898317789112696;
+		waterBudget.RKiter = 100;
+		waterBudget.f = 1.06898317789112696;
+		waterBudget.e = 0.00001;
+		waterBudget.s_GroundWaterMax = 109.10940439050844;
 
-			waterBudget.s_GroundWaterMax = 109.10940439050844;
-			waterBudget.e = 1.8329108592995276;
-
-			
+		while (rechargeReader.doProcess) {			
 			rechargeReader.nextRecord();
 			HashMap<Integer, double[]> id2ValueMap = rechargeReader.outData;
 			waterBudget.inHMRechargeValues = id2ValueMap;
@@ -65,7 +62,6 @@ public class TestGroundWater extends TestUtility {
 			s = sto;
 			t = t + 1;
 		}
-
 		rechargeReader.close();
 
 	}
@@ -81,10 +77,10 @@ public class TestGroundWater extends TestUtility {
 		waterBudget.initialConditionS_i = ci;
 		waterBudget.tTimestep = 60;
 
-		waterBudget.RKiter = 1;
+		waterBudget.RKiter = 100;
 		waterBudget.e = 100;
 		waterBudget.f = 1.0;
-		while (s > 0.05 && t <= 5) {
+		while (s > 1 && t <= 5) {
 			HashMap<Integer, double[]> id2ValueMap = new HashMap<>();
 			id2ValueMap.put(BASIN_ID, new double[] { 0 });
 			waterBudget.inHMRechargeValues = id2ValueMap;

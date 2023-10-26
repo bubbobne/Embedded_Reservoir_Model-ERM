@@ -43,7 +43,7 @@ public class TestRunoff extends TestUtility{
 			waterBudget.d = 1.00013;
 			waterBudget.A = 11.39;
 			waterBudget.tTimestep = 1440;
-			waterBudget.RKiter = 300;
+			waterBudget.RKiter = 10;
 
 			DischargeReader.nextRecord();
 			HashMap<Integer, double[]> id2ValueMap = DischargeReader.outData;

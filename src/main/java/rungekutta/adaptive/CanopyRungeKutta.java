@@ -29,11 +29,13 @@ public class CanopyRungeKutta extends AdaptiveRungeKutta4 {
 	private double evapoT;
 	private double storageMax;
 
-	public CanopyRungeKutta(double maxOut, double maxOut2) {
-		this.evapoT = maxOut;
+	public CanopyRungeKutta(double maxOut2) {
 		this.storageMax = maxOut2;
 	}
-
+	public double[] run(double evapoT, double in, double out, double rkiter) {
+		this.evapoT = evapoT;
+		return super.run(in, out, rkiter);
+	}
 	public double[] computeFunction(double storageN, double in) {
 		if (storageN < 0) {
 			storageN = 0;
