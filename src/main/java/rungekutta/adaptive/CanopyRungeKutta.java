@@ -32,7 +32,7 @@ public class CanopyRungeKutta extends AdaptiveRungeKutta4 {
 	public CanopyRungeKutta(double maxOut2) {
 		this.storageMax = maxOut2;
 	}
-	public double[] run(double evapoT, double in, double out, double rkiter) {
+	public double[] run(double evapoT, double in, double out, double rkiter) throws Exception {
 		this.evapoT = evapoT;
 		return super.run(in, out, rkiter);
 	}

@@ -25,6 +25,11 @@ package rungekutta;
  */
 public class Utils {
 
+	private static final double C4 = 2197.0/4104.0;
+	private static final double C2 = 1408.0 / 2565.0;
+	private static final double C1 = 25.0/216.0;
+	private static final double C5 = -0.2;
+
 	/**
 	 * Evaluate the Runge-Kutta 4 mean;
 	 * 
@@ -35,8 +40,10 @@ public class Utils {
 	 * @param index
 	 * @return
 	 */
-	public static final double getRKMean(double[] k1, double[] k2, double[] k3, double[] k4, int index) {
-		return (k1[index] + 2 * k2[index] + 2 * k3[index] + k4[index]) / 6;
+	public static final double getRKMean(double[] k1, double[] k2, double[] k3, double[] k4, double[] k5, double[] k6,
+			int index) {
+		return (k1[index] *  + C2 * k3[index] + C4 * k4[index]
+				+ C5 * k5[index]);
 	}
 
 	/**
