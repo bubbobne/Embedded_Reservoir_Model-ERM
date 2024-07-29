@@ -68,24 +68,28 @@ public class RootZoneRungeKutta extends AdaptiveRungeKutta4 {
 
 	// compute alpha according to Hymod
 	private double alpha(double sN, double pVal) {
-		double pCmax = sRootZoneMax * (pBSoil + 1);
-		double coeff1 = 1.0 - ((pBSoil + 1.0) * (sN) / pCmax);
-		double exp = 1.0 / (pBSoil + 1.0);
-		double ctPrev = pCmax * (1.0 - Math.pow(coeff1, exp));
-		double uT1 = Math.max((pVal - pCmax + ctPrev), 0.0);
-		double dummy = Math.min(((ctPrev + pVal - uT1) / pCmax), 1.0);
-		double coeff2 = (1.0 - dummy);
-		double exp2 = (pBSoil + 1.0);
-		double xn = (pCmax / (pBSoil + 1.0)) * (1.0 - (Math.pow(coeff2, exp2)));
-		double uT2 = Math.max(pVal - uT1 - (xn - sN), 0);
-		double alpha = (uT1 + uT2) / pVal;
-		if (isNovalue(alpha) || alpha > 1)
-			alpha = 1;
-		return alpha;
+		if (pVal > 0) {
+			double pCmax = sRootZoneMax * (pBSoil + 1);
+			double coeff1 = 1.0 - ((pBSoil + 1.0) * (sN) / pCmax);
+			double exp = 1.0 / (pBSoil + 1.0);
+			double ctPrev = pCmax * (1.0 - Math.pow(coeff1, exp));
+			double uT1 = Math.max((pVal - pCmax + ctPrev), 0.0);
+			double dummy = Math.min(((ctPrev + pVal - uT1) / pCmax), 1.0);
+			double coeff2 = (1.0 - dummy);
+			double exp2 = (pBSoil + 1.0);
+			double xn = (pCmax / (pBSoil + 1.0)) * (1.0 - (Math.pow(coeff2, exp2)));
+			double uT2 = Math.max(pVal - uT1 - (xn - sN), 0);
+			double alpha = (uT1 + uT2) / pVal;
+			if (isNovalue(alpha) || alpha > 1) {
+				alpha = 1;
+			}
+			return alpha;
+		}
+		return 0;
 	}
 
 	// compute actual inputspublic
-	private double[] actualInputs( double alfa) {
+	private double[] actualInputs(double alfa) {
 		return new double[] { (1 - alfa) * rain, alfa * rain };
 	}
 

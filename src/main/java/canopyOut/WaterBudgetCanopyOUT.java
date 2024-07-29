@@ -113,8 +113,7 @@ public class WaterBudgetCanopyOUT {
 		double eTP;
 		double sCanopyMax;
 		double rain;
-
-		// reading the ID of all the stations
+		System.out.println("((((((((((((((((("+p);// reading the ID of all the stations
 		Set<Entry<Integer, double[]>> entrySet = inHMRain.entrySet();
 
 		// iterate over the station
