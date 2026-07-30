@@ -38,8 +38,6 @@ public abstract class RungeKutta4 {
 	double dtMin = 0.001;
 	double[] output;
 	protected double deltaT;
-	
-
 
 	// RK4
 	public double[] run(double storageStart, double in, double rkiter) {
@@ -77,7 +75,7 @@ public abstract class RungeKutta4 {
 		for (i = 1; i < output.length - 1; i++) {
 			double tmpValue = dt * slopesValue[i];
 			output[i] = output[i] + tmpValue;
-			totalOutput = +tmpValue;
+			totalOutput = totalOutput + tmpValue;
 		}
 		output[i] = output[i] + Math.abs(storageStart - output[0] + dt * in - totalOutput);
 	}

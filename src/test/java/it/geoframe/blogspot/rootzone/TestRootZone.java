@@ -91,12 +91,13 @@ public class TestRootZone extends TestUtility {
 		ci.put(BASIN_ID, new double[] { s });
 		waterBudget.initialConditionS_i = ci;
 		waterBudget.tTimestep = 60;
+		System.out.println("START");
 
 		waterBudget.RKiter = 10;
-		waterBudget.s_RootZoneMax = 100;
+		waterBudget.s_RootZoneMax = 10;
 		waterBudget.g = 1.0;
 		waterBudget.h = 1.0;
-		waterBudget.pB_soil = 6.324193266645169;
+		waterBudget.pB_soil = 3;
 		while (s > 1 && t <= 5) {
 			HashMap<Integer, double[]> id2ValueMap = new HashMap<>();
 			id2ValueMap.put(BASIN_ID, new double[] { 0 });

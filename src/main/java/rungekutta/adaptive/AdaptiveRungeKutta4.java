@@ -1,5 +1,4 @@
 
-
 /*
  * GNU GPL v3 License
  *
@@ -56,8 +55,8 @@ public abstract class AdaptiveRungeKutta4 {
 
 	// RK4
 	public double[] run(double storageStart, double in, double rkiter) {
-		double dt = Math.min(1.0 / rkiter,1.0);
-		double dtMin =Math.max(DT_MIN,dt);
+		double dt = Math.min(1.0 / rkiter, 1.0);
+		double dtMin = Math.max(DT_MIN, dt);
 		double t = 0;
 		output = new double[getOutDimension() + 1];
 		output[0] = storageStart;
@@ -105,9 +104,9 @@ public abstract class AdaptiveRungeKutta4 {
 		if (t + dt > 1.0) {
 			return 1.0 - t;
 		}
-       if(dt<DT_MIN) {
-    	   return DT_MIN;
-       }
+		if (dt < DT_MIN) {
+			return DT_MIN;
+		}
 		return dt;
 	}
 
@@ -119,9 +118,11 @@ public abstract class AdaptiveRungeKutta4 {
 		for (i = 1; i < output.length - 1; i++) {
 			double tmpValue = dt * slopesValue[i];
 			output[i] = output[i] + tmpValue;
-			totalOutput = +tmpValue;
+			totalOutput = totalOutput + tmpValue;
 		}
-		output[i] = output[i]+Math.abs(storageStart - output[0] + dt * in - totalOutput);
+		output[i] = output[i] + Math.abs(storageStart - output[0] + dt * in + totalOutput);
+		System.out.println(output[i]);
+
 	}
 
 	private double[] computeValue(double storagePreviousStep, double dt, double[] k1, double[] params, double in) {

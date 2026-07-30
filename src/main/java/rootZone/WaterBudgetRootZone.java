@@ -89,7 +89,7 @@ public class WaterBudgetRootZone {
 
 	@Description("RK iterations")
 	@In
-	public double RKiter = 100;
+	public double RKiter = 10;
 
 	@Description("The area of the HRUs in km2")
 	@In
