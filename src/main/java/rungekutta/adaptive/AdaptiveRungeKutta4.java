@@ -120,9 +120,7 @@ public abstract class AdaptiveRungeKutta4 {
 			output[i] = output[i] + tmpValue;
 			totalOutput = totalOutput + tmpValue;
 		}
-		output[i] = output[i] + Math.abs(storageStart - output[0] + dt * in + totalOutput);
-		System.out.println(output[i]);
-
+		output[i] = output[i] + Math.abs(storageStart - output[0] + dt * in - totalOutput);
 	}
 
 	private double[] computeValue(double storagePreviousStep, double dt, double[] k1, double[] params, double in) {
