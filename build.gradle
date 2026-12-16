@@ -3,7 +3,6 @@ apply plugin: 'eclipse'
 apply plugin: 'idea'
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
-sourceCompatibility = '1.8'
 
 // to get project version from command line, just type
 // $ gradle -PprojVersion=<version_number> build
@@ -25,7 +24,11 @@ tasks.withType(JavaCompile) {
 }
 // no local repositories
 repositories {
-
+  mavenLocal {
+        content {
+            includeGroup 'org.hortonmachine'
+        }
+    }
     maven {
         url 'https://repo.osgeo.org/repository/release'
     }
@@ -37,12 +40,12 @@ repositories {
 
     mavenCentral() //jgt
 
-
 }
 
 dependencies {
     implementation 'org.slf4j:slf4j-api:1.7.21'
-    implementation group: 'org.hortonmachine', name: 'hm-gears', version: '0.10.4'
+    implementation 'org.hortonmachine:hm-gears:0.12.1-DA-SNAPSHOT'
+    implementation 'org.hortonmachine:hm-hmachine:0.12.1-DA-SNAPSHOT'
     implementation 'org.apache.commons:commons-math3:3.6.1'
 	testImplementation group: 'junit', name: 'junit', version: '4.12'
 }

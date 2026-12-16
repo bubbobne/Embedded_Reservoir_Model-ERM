@@ -24,10 +24,13 @@ import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import org.hortonmachine.hmachine.geoframe.io.ComponentAbstractDescriptor;
+
 import oms3.annotations.Description;
 import oms3.annotations.Execute;
 import oms3.annotations.In;
 import oms3.annotations.Out;
+import oms3.annotations.Role;
 import rungekutta.adaptive.AdaptiveRungeKutta4;
 import rungekutta.adaptive.CanopyRungeKutta;
 
@@ -41,7 +44,7 @@ import rungekutta.adaptive.CanopyRungeKutta;
  * 
  */
 
-public class WaterBudgetCanopyOUT {
+public class WaterBudgetCanopyOUT extends ComponentAbstractDescriptor{
 
 	@Description("Input rain Hashmap")
 	@In
@@ -61,14 +64,17 @@ public class WaterBudgetCanopyOUT {
 
 	@Description("coefficient canopy out")
 	@In
+	@Role(Role.PARAMETER)
 	public double kc;
 
 	@Description("Time step")
 	@In
+	@Role(Role.VARIABLE)
 	public double tTimestep;
 
 	@Description("Partitioning coefficient free throughfall")
 	@In
+	@Role(Role.PARAMETER)
 	public double p;
 
 	@Description("RK iterations")
@@ -176,5 +182,13 @@ public class WaterBudgetCanopyOUT {
 		outHMError.put(ID, new double[] { error });
 
 	}
+public static void main(String[] args) {
+	WaterBudgetCanopyOUT a =  new WaterBudgetCanopyOUT();
+	System.out.println(a.getDescription());
+	System.out.println(a.getName());
+	System.out.println(a.getSignature());
+	System.out.println(a.getVersion());
 
+
+}
 }
